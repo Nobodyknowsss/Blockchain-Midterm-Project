@@ -43,10 +43,11 @@ export function useWallet() {
 
     // Listen for account changes
     if (window.ethereum) {
-      window.ethereum.on("accountsChanged", (accounts: string[]) => {
-        if (accounts.length > 0) {
+      window.ethereum.on("accountsChanged", (accounts: unknown) => {
+        const accountList = accounts as string[];
+        if (accountList.length > 0) {
           setState({
-            address: accounts[0],
+            address: accountList[0],
             isConnected: true,
             isLoading: false,
             error: null,
@@ -80,7 +81,8 @@ export function useWallet() {
         method: "eth_requestAccounts",
       });
 
-      const address = accounts[0] as string;
+      const accountList = accounts as string[];
+      const address = accountList[0];
       setState({
         address,
         isConnected: true,

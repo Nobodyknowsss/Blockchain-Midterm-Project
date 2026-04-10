@@ -33,8 +33,8 @@ export function useNetwork() {
 
     // Listen for chain changes
     if (window.ethereum) {
-      window.ethereum.on("chainChanged", (chainIdHex: string) => {
-        const newChainId = parseInt(chainIdHex, 16);
+      window.ethereum.on("chainChanged", (chainIdHex: unknown) => {
+        const newChainId = parseInt(chainIdHex as string, 16);
         setChainId(newChainId);
         setIsCorrectNetwork(newChainId === SEPOLIA_CHAIN_ID);
       });
